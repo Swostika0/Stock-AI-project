@@ -1,122 +1,52 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { Routes, Route } from "react-router-dom";
+import Layout from "./components/layout/Layout.jsx";
+import Home from "./pages/Home.jsx";
+import StockScreener from "./pages/StockScreener.jsx";
+import ComingSoon from "./pages/ComingSoon.jsx";
+import Prediction from "./pages/Prediction.jsx";
+import StockDetails from "./pages/StockDetails.jsx";
+import Signals from "./pages/Signals.jsx";
+import TechnicalAnalysis from "./pages/TechnicalAnalysis.jsx";
+import Media from "./pages/Media.jsx";
+import Article from "./pages/Article.jsx";
+import Portfolio from "./pages/Portfolio.jsx";
+import Watchlist from "./pages/Watchlist.jsx";
+import Settings from "./pages/Settings.jsx";
+import AdminDashboard from "./pages/AdminDashboard.jsx";
+import Fundamentals from "./pages/Fundamentals.jsx";
+import IpoCalendar from "./pages/IpoCalendar.jsx";
+import MarketHeatmap from "./pages/MarketHeatmap.jsx";
+import SectorAnalysis from "./pages/SectorAnalysis.jsx";
+import BrokerAnalysis from "./pages/BrokerAnalysis.jsx";
+import Education from "./pages/Education.jsx";
+import Lesson from "./pages/Lesson.jsx";
 
-function App() {
-  const [count, setCount] = useState(0)
-
+export default function App() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<Home />} />
+        <Route path="/screener" element={<StockScreener />} />
+        <Route path="/prediction" element={<Prediction />} />
+        <Route path="/signals" element={<Signals />} />
+        <Route path="/media" element={<Media />} />
+        <Route path="/media/:id" element={<Article />} />
+        <Route path="/portfolio" element={<Portfolio />} />
+        <Route path="/watchlist" element={<Watchlist />} />
+        <Route path="/settings" element={<Settings />} />
+        <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="/fundamentals" element={<Fundamentals />} />
+        <Route path="/ipo" element={<IpoCalendar />} />
+        <Route path="/heatmap" element={<MarketHeatmap />} />
+        <Route path="/sectors" element={<SectorAnalysis />} />
+        <Route path="/brokers" element={<BrokerAnalysis />} />
+        <Route path="/education" element={<Education />} />
+        <Route path="/education/:id" element={<Lesson />} />
+        <Route path="/technical" element={<TechnicalAnalysis />} />
+        <Route path="/stock-details" element={<StockDetails />} />
+        <Route path="/stock-details/:symbol" element={<StockDetails />} />
+        <Route path="*" element={<ComingSoon />} />
+      </Route>
+    </Routes>
+  );
 }
-
-export default App
