@@ -1,5 +1,6 @@
 
-const API_BASE_URL = "http://127.0.0.1:8000/api";
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+console.log("API URL:", import.meta.env.VITE_API_BASE_URL);
 
 // Common function for communicating with Django
 async function request(endpoint, options = {}) {
@@ -81,4 +82,8 @@ export function predictStock(symbol, model = "linear", days = 5) {
 
 export function compareModels(symbol, days = 5) {
   return request(`/predict/${symbol}/compare/?days=${days}`);
+}
+
+export function getSignals() {
+  return request("/signals/");
 }

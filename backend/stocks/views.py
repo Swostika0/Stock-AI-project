@@ -112,3 +112,82 @@ class CompareView(APIView):
             'models': results,
             'disclaimer': 'Educational project. Not financial advice.',
         })
+
+class SignalsView(APIView):
+    """GET /api/signals/ -> generated trading signals for available stocks"""
+
+    def get(self, request):
+        signals = []
+
+        for stock in Stock.objects.all():
+            rows = list(
+                stock.prices.order_by("date").values_list("close_price", flat=True)
+            )
+
+            if len(rows) < 90:
+                continue
+
+            closes = [float(price) for price in rows]
+
+            if closes[-1] <= 0:
+                continue
+
+            model_targets = []
+
+            for name, func in MODELS.items():
+                predictions = func(closes, 5)
+
+                if predictions:
+                    model_targets.append({
+                        "model": name,
+                        "target": float(predictions[-1]),
+                    })
+
+            if not model_targets:
+                continue
+
+            latest_price = closes[-1]
+            target = sum(item["target"] for item in model_targets) / len(model_targets)
+
+            expected = ((target - latest_price) / latest_price) * 100
+
+            if expected >= 1:
+                signal = "BUY"
+            elif expected <= -1:
+                signal = "SELL"
+            else:
+                signal = "HOLD"
+
+            matching_models = 0
+
+            for item in model_targets:
+                model_change = (
+                    (item["target"] - latest_price) / latest_price
+                ) * 100
+
+                if signal == "BUY" and model_change >= 1:
+                    matching_models += 1
+                elif signal == "SELL" and model_change <= -1:
+                    matching_models += 1
+                elif signal == "HOLD" and -1 < model_change < 1:
+                    matching_models += 1
+
+            confidence = round(
+                (matching_models / len(model_targets)) * 100
+            )
+
+            signals.append({
+                "symbol": stock.symbol,
+                "signal": signal,
+                "confidence": confidence,
+                "price": round(latest_price, 2),
+                "target": round(target, 2),
+                "expected": round(expected, 2),
+            })
+
+        signals.sort(key=lambda item: item["confidence"], reverse=True)
+
+        return Response({
+            "signals": signals,
+            "disclaimer": "Educational model output. Not investment advice.",
+        })
