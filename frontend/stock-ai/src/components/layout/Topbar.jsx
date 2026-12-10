@@ -1,3 +1,4 @@
+
 import { useState, useMemo, useRef, useEffect } from "react";
 import {
   Link,
@@ -9,6 +10,8 @@ import {
   screenerStocks,
   stockProfiles,
 } from "../../data/mockData.js";
+
+import { logoutUser } from "../../services/api.js";
 
 const navItems = [
   { label: "Home", to: "/" },
@@ -128,6 +131,12 @@ export default function Topbar() {
     }
   }
 
+  // Logout function
+  function handleLogout() {
+    logoutUser();
+    navigate("/login", { replace: true });
+  }
+
   return (
     <header className="topbar">
       <nav className="nav">
@@ -171,66 +180,76 @@ export default function Topbar() {
         ))}
       </nav>
 
-      <div className="global-search" ref={searchRef}>
-        <form className="search" onSubmit={onSubmit}>
-          <input
-            value={query}
-            onChange={(e) => {
-              setQuery(e.target.value);
-              setShowResults(true);
-            }}
-            onFocus={() => setShowResults(true)}
-            placeholder="Search company or symbol"
-          />
+      <div className="header-actions">
+        <div className="global-search" ref={searchRef}>
+          <form className="search" onSubmit={onSubmit}>
+            <input
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setShowResults(true);
+              }}
+              onFocus={() => setShowResults(true)}
+              placeholder="Search company or symbol"
+            />
 
-          {query && (
-            <button
-              type="button"
-              className="clear-btn"
-              onClick={() => setQuery("")}
-            >
-              ×
-            </button>
-          )}
-
-          <button type="submit" aria-label="Search">
-            🔍
-          </button>
-        </form>
-
-        {showResults && query.trim() && (
-          <div className="search-results">
-            <div className="search-heading">
-              STOCK RESULTS ({results.length})
-            </div>
-
-            {results.length ? (
-              results.map((stock) => (
-                <button
-                  type="button"
-                  key={stock.symbol}
-                  className="search-result"
-                  onClick={() => selectStock(stock.symbol)}
-                >
-                  <span className="stock-symbol">
-                    {stock.symbol}
-                  </span>
-
-                  <span className="stock-info">
-                    <strong>{stock.name}</strong>
-                    <small>{stock.sector}</small>
-                  </span>
-
-                  <span className="result-arrow">→</span>
-                </button>
-              ))
-            ) : (
-              <div className="no-results">
-                No matching company found.
-              </div>
+            {query && (
+              <button
+                type="button"
+                className="clear-btn"
+                onClick={() => setQuery("")}
+              >
+                ×
+              </button>
             )}
-          </div>
-        )}
+
+            <button type="submit" aria-label="Search">
+              🔍
+            </button>
+          </form>
+
+          {showResults && query.trim() && (
+            <div className="search-results">
+              <div className="search-heading">
+                STOCK RESULTS ({results.length})
+              </div>
+
+              {results.length ? (
+                results.map((stock) => (
+                  <button
+                    type="button"
+                    key={stock.symbol}
+                    className="search-result"
+                    onClick={() => selectStock(stock.symbol)}
+                  >
+                    <span className="stock-symbol">
+                      {stock.symbol}
+                    </span>
+
+                    <span className="stock-info">
+                      <strong>{stock.name}</strong>
+                      <small>{stock.sector}</small>
+                    </span>
+
+                    <span className="result-arrow">→</span>
+                  </button>
+                ))
+              ) : (
+                <div className="no-results">
+                  No matching company found.
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+
+        <button
+          type="button"
+          className="logout-btn"
+          onClick={handleLogout}
+        >
+          Logout ↗
+        </button>
       </div>
 
       <style>{`
@@ -308,6 +327,13 @@ export default function Topbar() {
         .dropdown-link:hover {
           background:rgba(0,201,80,.15);
           color:#fff;
+        }
+
+        .header-actions {
+          display:flex;
+          align-items:center;
+          gap:12px;
+          flex-shrink:0;
         }
 
         .global-search {
@@ -427,13 +453,47 @@ export default function Topbar() {
           font-size:12px;
         }
 
+        .logout-btn {
+          padding:10px 16px;
+          border:1px solid #ef4444;
+          border-radius:8px;
+          background:transparent;
+          color:#f87171;
+          font-size:13px;
+          font-weight:600;
+          cursor:pointer;
+          white-space:nowrap;
+          transition:background .2s, color .2s;
+        }
+
+        .logout-btn:hover {
+          background:#ef4444;
+          color:#fff;
+        }
+
         @media(max-width:900px) {
           .topbar {
             flex-direction:column;
             align-items:stretch;
           }
 
-          .global-search { width:100%; }
+          .header-actions {
+            width:100%;
+          }
+
+          .global-search {
+            width:100%;
+          }
+        }
+
+        @media(max-width:500px) {
+          .header-actions {
+            flex-wrap:wrap;
+          }
+
+          .logout-btn {
+            width:100%;
+          }
         }
       `}</style>
     </header>

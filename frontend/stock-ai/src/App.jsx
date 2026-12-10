@@ -1,5 +1,11 @@
 import { Routes, Route } from "react-router-dom";
+
 import Layout from "./components/layout/Layout.jsx";
+import ProtectedRoute from "./components/auth/ProtectedRoute.jsx";
+
+import Login from "./pages/Login.jsx";
+import Register from "./pages/Register.jsx";
+
 import Home from "./pages/Home.jsx";
 import StockScreener from "./pages/StockScreener.jsx";
 import ComingSoon from "./pages/ComingSoon.jsx";
@@ -24,28 +30,35 @@ import Lesson from "./pages/Lesson.jsx";
 export default function App() {
   return (
     <Routes>
-      <Route element={<Layout />}>
-        <Route path="/" element={<Home />} />
-        <Route path="/screener" element={<StockScreener />} />
-        <Route path="/prediction" element={<Prediction />} />
-        <Route path="/signals" element={<Signals />} />
-        <Route path="/media" element={<Media />} />
-        <Route path="/media/:id" element={<Article />} />
-        <Route path="/portfolio" element={<Portfolio />} />
-        <Route path="/watchlist" element={<Watchlist />} />
-        <Route path="/settings" element={<Settings />} />
-        <Route path="/admin" element={<AdminDashboard />} />
-        <Route path="/fundamentals" element={<Fundamentals />} />
-        <Route path="/ipo" element={<IpoCalendar />} />
-        <Route path="/heatmap" element={<MarketHeatmap />} />
-        <Route path="/sectors" element={<SectorAnalysis />} />
-        <Route path="/brokers" element={<BrokerAnalysis />} />
-        <Route path="/education" element={<Education />} />
-        <Route path="/education/:id" element={<Lesson />} />
-        <Route path="/technical" element={<TechnicalAnalysis />} />
-        <Route path="/stock-details" element={<StockDetails />} />
-        <Route path="/stock-details/:symbol" element={<StockDetails />} />
-        <Route path="*" element={<ComingSoon />} />
+      {/* Public routes */}
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+
+      {/* Protected routes */}
+      <Route element={<ProtectedRoute />}>
+        <Route element={<Layout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/screener" element={<StockScreener />} />
+          <Route path="/prediction" element={<Prediction />} />
+          <Route path="/signals" element={<Signals />} />
+          <Route path="/media" element={<Media />} />
+          <Route path="/media/:id" element={<Article />} />
+          <Route path="/portfolio" element={<Portfolio />} />
+          <Route path="/watchlist" element={<Watchlist />} />
+          <Route path="/settings" element={<Settings />} />
+          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/fundamentals" element={<Fundamentals />} />
+          <Route path="/ipo" element={<IpoCalendar />} />
+          <Route path="/heatmap" element={<MarketHeatmap />} />
+          <Route path="/sectors" element={<SectorAnalysis />} />
+          <Route path="/brokers" element={<BrokerAnalysis />} />
+          <Route path="/education" element={<Education />} />
+          <Route path="/education/:id" element={<Lesson />} />
+          <Route path="/technical" element={<TechnicalAnalysis />} />
+          <Route path="/stock-details" element={<StockDetails />} />
+          <Route path="/stock-details/:symbol" element={<StockDetails />} />
+          <Route path="*" element={<ComingSoon />} />
+        </Route>
       </Route>
     </Routes>
   );
