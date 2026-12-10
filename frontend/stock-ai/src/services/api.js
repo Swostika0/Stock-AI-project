@@ -87,3 +87,8 @@ export function compareModels(symbol, days = 5) {
 export function getSignals() {
   return request("/signals/");
 }
+
+// AI Agent APIs
+export function getAIAgentStatus() {
+  return request("/ai/");
+}

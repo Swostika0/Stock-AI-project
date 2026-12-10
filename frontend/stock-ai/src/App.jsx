@@ -26,6 +26,7 @@ import SectorAnalysis from "./pages/SectorAnalysis.jsx";
 import BrokerAnalysis from "./pages/BrokerAnalysis.jsx";
 import Education from "./pages/Education.jsx";
 import Lesson from "./pages/Lesson.jsx";
+import AIAnalyst from "./pages/AIAnalyst.jsx";
 
 export default function App() {
   return (
@@ -58,6 +59,7 @@ export default function App() {
           <Route path="/stock-details" element={<StockDetails />} />
           <Route path="/stock-details/:symbol" element={<StockDetails />} />
           <Route path="*" element={<ComingSoon />} />
+          <Route path="/ai-analyst" element={<AIAnalyst />} />
         </Route>
       </Route>
     </Routes>
