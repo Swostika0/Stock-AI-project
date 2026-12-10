@@ -22,6 +22,7 @@ const MODEL_OPTIONS = [
   { value: "linear", label: "Linear Regression" },
   { value: "moving_avg", label: "Moving Average" },
   { value: "naive", label: "Naive" },
+  { value: "arima", label: "ARIMA" },
 ];
 
 export default function Prediction() {
@@ -241,9 +242,13 @@ export default function Prediction() {
         </div>
       </div>
 
-      {loadingStocks && <div className="card status">Loading stocks...</div>}
+      {loadingStocks && (
+        <div className="card status">Loading stocks...</div>
+      )}
 
-      {loading && <div className="card status">Generating prediction...</div>}
+      {loading && (
+        <div className="card status">Generating prediction...</div>
+      )}
 
       {error && (
         <div className="card error">

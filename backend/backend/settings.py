@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'corsheaders',
     'stocks',
+    'ai_agent',
 ]
 
 MIDDLEWARE = [
