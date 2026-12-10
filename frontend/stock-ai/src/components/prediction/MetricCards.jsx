@@ -1,19 +1,42 @@
+
 export default function MetricCards({ lastClose, forecast, metrics }) {
   const final = forecast[forecast.length - 1];
-  const change = ((final.predicted - lastClose) / lastClose) * 100;
+
+  const change = lastClose
+    ? ((final.predicted - lastClose) / lastClose) * 100
+    : 0;
+
   const up = change >= 0;
 
   const cards = [
-    { label: "LAST CLOSE", value: `NPR ${lastClose.toFixed(2)}`, sub: "Latest session" },
+    {
+      label: "LAST CLOSE",
+      value: `NPR ${lastClose.toFixed(2)}`,
+      sub: "Latest actual closing price",
+    },
     {
       label: `DAY-${forecast.length} FORECAST`,
       value: `NPR ${final.predicted.toFixed(2)}`,
-      sub: `${up ? "▲ +" : "▼ "}${change.toFixed(2)}% vs last close`,
+      sub: `${up ? "▲ +" : "▼ "}${Math.abs(change).toFixed(2)}% vs last close`,
       tone: up ? "up" : "down",
     },
-    { label: "RMSE", value: metrics.rmse.toFixed(2), sub: "Root mean squared error" },
-    { label: "MAE", value: metrics.mae.toFixed(2), sub: "Mean absolute error" },
-    { label: "R² SCORE", value: metrics.r2.toFixed(3), sub: "Closer to 1 is better" },
+    {
+      label: "MODEL MAPE",
+      value: metrics.mape != null ? `${metrics.mape.toFixed(2)}%` : "—",
+      sub: "Mean absolute percentage error",
+    },
+    {
+      label: "NAIVE MAPE",
+      value: metrics.naiveMape != null
+        ? `${metrics.naiveMape.toFixed(2)}%`
+        : "—",
+      sub: "Baseline model error",
+    },
+    {
+      label: "BEST MODEL",
+      value: metrics.bestModel || "—",
+      sub: "Based on backtesting",
+    },
   ];
 
   return (
