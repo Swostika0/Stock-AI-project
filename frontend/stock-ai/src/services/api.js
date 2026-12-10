@@ -92,3 +92,11 @@ export function getSignals() {
 export function getAIAgentStatus() {
   return request("/ai/");
 }
+
+// Gemini AI Chat API
+export function sendAIMessage(message) {
+  return request("/ai/chat/", {
+    method: "POST",
+    body: JSON.stringify({ message }),
+  });
+}
