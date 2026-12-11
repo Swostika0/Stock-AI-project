@@ -10,7 +10,7 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
 
-from stocks.models import Stock
+from stocks.models import Stock, NewsArticle
 from stocks.predictor import MODELS, backtest_mape
 from stocks.views import SignalsView
 
@@ -52,7 +52,7 @@ class GeminiChatView(APIView):
             )
 
         try:
-            # Find stock symbol in the user's question.
+            # Find stock symbol in user's question.
             symbols = list(
                 Stock.objects.values_list("symbol", flat=True)
             )
@@ -140,20 +140,48 @@ class GeminiChatView(APIView):
                         "model_results": model_results
                     }
 
+            # Get latest five news articles.
+            news_articles = NewsArticle.objects.select_related(
+                "stock"
+            ).order_by("-published_at")[:5]
+
+            news_context = [
+                {
+                    "title": article.title,
+                    "content": article.content,
+                    "source": article.source,
+                    "published_at": str(article.published_at),
+                    "stock": (
+                        article.stock.symbol
+                        if article.stock else "GENERAL NEPSE NEWS"
+                    ),
+                    "url": article.url
+                }
+                for article in news_articles
+            ]
+
             # Get existing market signals.
             signals_response = SignalsView().get(request)
             signals_data = signals_response.data
 
             context = {
                 "stock_analysis": stock_context,
-                "market_signals": signals_data.get("signals", [])
+                "market_signals": signals_data.get("signals", []),
+                "latest_news": news_context
             }
 
             # Prepare Gemini prompt.
             prompt = (
                 "You are an educational NEPSE stock analysis assistant.\n"
                 "Use the supplied database information as your source "
-                "for stock prices, forecasts and signals.\n"
+                "for stock prices, forecasts, signals and news.\n"
+                "Use news only as reported information, not verified "
+                "facts beyond the supplied content.\n"
+                "Clearly distinguish general NEPSE news from "
+                "company-specific news.\n"
+                "Do not claim that general news is specifically about "
+                "a stock.\n"
+                "If no relevant news exists, clearly say so.\n"
                 "Never invent stock prices, forecasts or market data.\n"
                 "If data is missing, clearly say so.\n"
                 "Explain prediction models and their limitations.\n"
