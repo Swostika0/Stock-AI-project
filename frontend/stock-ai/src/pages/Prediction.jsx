@@ -23,6 +23,7 @@ const MODEL_OPTIONS = [
   { value: "moving_avg", label: "Moving Average" },
   { value: "naive", label: "Naive" },
   { value: "arima", label: "ARIMA" },
+  { value: "xgboost", label: "XGBoost" },
 ];
 
 export default function Prediction() {

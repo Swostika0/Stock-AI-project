@@ -4,6 +4,7 @@ from datetime import timedelta
 import numpy as np
 from sklearn.linear_model import LinearRegression
 from statsmodels.tsa.arima.model import ARIMA
+from xgboost import XGBRegressor
 
 
 def next_trading_dates(last_date, n):
@@ -33,6 +34,42 @@ def naive_forecast(closes, days):
     return [float(closes[-1])] * days
 
 
+def xgboost_forecast(closes, days):
+    values = np.asarray(closes, dtype=float)
+    window = 10
+
+    if len(values) < 30:
+        raise ValueError("XGBoost requires at least 30 observations.")
+
+    X, y = [], []
+
+    for i in range(window, len(values)):
+        X.append(values[i - window:i])
+        y.append(values[i])
+
+    model = XGBRegressor(
+        n_estimators=100,
+        max_depth=3,
+        learning_rate=0.05,
+        objective="reg:squarederror",
+        random_state=42,
+        n_jobs=1,
+    )
+
+    model.fit(np.asarray(X), np.asarray(y))
+
+    predictions = []
+    history = list(values)
+
+    for _ in range(days):
+        features = np.array(history[-window:]).reshape(1, -1)
+        prediction = float(model.predict(features)[0])
+        predictions.append(prediction)
+        history.append(prediction)
+
+    return predictions
+
+
 def arima_forecast(closes, days):
     """Forecast future closing prices using ARIMA(5, 1, 0)."""
     values = np.asarray(closes, dtype=float)
@@ -58,6 +95,7 @@ MODELS = {
     'moving_avg': moving_average_forecast,
     'naive': naive_forecast,
     'arima': arima_forecast,
+    'xgboost': xgboost_forecast,
 }
 
 
