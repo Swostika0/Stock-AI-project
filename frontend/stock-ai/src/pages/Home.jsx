@@ -1,3 +1,4 @@
+
 import PageHeader from "../components/overview/PageHeader.jsx";
 import TickerStrip from "../components/overview/TickerStrip.jsx";
 import StatCards from "../components/overview/StatCards.jsx";
@@ -9,6 +10,7 @@ import SectorPerformance from "../components/overview/SectorPerformance.jsx";
 import LatestNews from "../components/overview/LatestNews.jsx";
 import IpoUpdates from "../components/overview/IpoUpdates.jsx";
 import TrendingStocks from "../components/overview/TrendingStocks.jsx";
+import AIAssistant from "../components/AIAssistant.jsx";
 
 export default function Home() {
   return (
@@ -36,6 +38,8 @@ export default function Home() {
       </section>
 
       <TrendingStocks />
+
+      <AIAssistant />
     </>
   );
 }
